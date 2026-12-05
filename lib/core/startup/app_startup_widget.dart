@@ -1,0 +1,42 @@
+import 'package:boogieplayer/core/i18n/translations.g.dart';
+import 'package:boogieplayer/core/startup/app_startup.dart';
+import 'package:boogieplayer/core/theme/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Keeps the native splash while [AppStartup] is loading, then removes it and
+/// shows either [onLoaded] or an error view with a retry button.
+class AppStartupWidget extends ConsumerWidget {
+  const AppStartupWidget({super.key, required this.onLoaded});
+
+  final WidgetBuilder onLoaded;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final startupState = ref.watch(AppStartup.futureProvider);
+    return startupState.when(
+      data: (_) {
+        FlutterNativeSplash.remove();
+        return onLoaded(context);
+      },
+      error: (error, stackTrace) {
+        FlutterNativeSplash.remove();
+        return Scaffold(
+          body: AppErrorView(
+            errorTitle: t.common.error,
+            errorMessage: t.startup.loadError,
+            retryButton: (
+              label: t.common.retry,
+              callback: () => ref.invalidate(AppStartup.futureProvider),
+            ),
+          ),
+        );
+      },
+      loading: () => const Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(child: AppLoader.regular()),
+      ),
+    );
+  }
+}

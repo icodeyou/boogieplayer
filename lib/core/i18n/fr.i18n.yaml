@@ -1,0 +1,10 @@
+common:
+  appName: Boogie Player
+  error: Erreur
+  retry: Réessayer
+
+startup:
+  loadError: Échec du démarrage de l'application
+
+homeScreen:
+  tagline: Encore une merveilleuse app signée Pixelita
