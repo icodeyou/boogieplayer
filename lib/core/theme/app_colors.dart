@@ -13,18 +13,38 @@ export 'package:gap/gap.dart' show Gap;
 // App colors, specific to the application
 // -----------------------------------------------------------------------------
 
-/// All the colors that are specific to the application in light mode.
-const lightColors = (
-  primary: Color(0xFFD9472A),
-  onPrimary: Color(0xFFFFEBE7),
-  secondary: Color(0xFFFFC800),
-  onSecondary: Color(0xFF6D5B19),
-  background: Color(0xFFF7F7F7),
-  onBackground: Color(0xFF1D1C1C),
+/// All the colors that are specific to the application. The app only has a
+/// dark look.
+const darkColors = (
+  primary: Color(0xFFF2B441),
+  onPrimary: Color(0xFF1A1408),
+  secondary: Color(0xFFF4EFE6),
+  onSecondary: Color(0xFF0F0E0C),
+  background: Color(0xFF0F0E0C),
+  onBackground: Color(0xFFF4EFE6),
 );
 
 class AppColors {
-  static const grey = Color(0xFFA79794);
+  /// Secondary texts and idle icons.
+  static const muted = Color(0xFFA39C8F);
+
+  /// Surfaces sitting above the background: pills, the mini player.
+  static const raised = Color(0xFF24211D);
+
+  /// Surfaces barely above the background: the search field.
+  static const sunken = Color(0xFF1B1916);
+
+  /// Borders and empty slider tracks.
+  static const outline = Color(0xFF3A352E);
+
+  /// Top of the full-screen player gradient.
+  static const sheetGlow = Color(0xFF2B2414);
+
+  /// Light and dark ends of the tempo artwork gradient.
+  static const artLight = Color(0xFFFFD778);
+  static const artDark = Color(0xFFD98E0F);
+
+  static const shadow = Color(0x80000000);
 }
 
 // -----------------------------------------------------------------------------

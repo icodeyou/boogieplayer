@@ -1,0 +1,94 @@
+{
+  "songs": [
+    {
+      "id": "30-40-cups-of-coffee",
+      "title": "40 Cups Of Coffee",
+      "artist": "Ella Mae Morse",
+      "speed": "slow",
+      "tempo": 30,
+      "duration_ms": 95033,
+      "file": "songs/30-40-cups-of-coffee.mp3"
+    },
+    {
+      "id": "48-7th-floor-boogie",
+      "title": "7th Floor Boogie",
+      "artist": "Mojo Blues Band & Dana Gillespie",
+      "speed": "fast",
+      "tempo": 48,
+      "duration_ms": 95033,
+      "file": "songs/48-7th-floor-boogie.mp3"
+    },
+    {
+      "id": "48-all-you-can-eat",
+      "title": "All You Can Eat",
+      "artist": "Candye Kane",
+      "speed": "fast",
+      "tempo": 48,
+      "duration_ms": 95060,
+      "file": "songs/48-all-you-can-eat.mp3"
+    },
+    {
+      "id": "48-bell-bottom-boogie",
+      "title": "Bell Bottom Boogie",
+      "artist": "Merrill Moore",
+      "speed": "fast",
+      "tempo": 48,
+      "duration_ms": 95033,
+      "file": "songs/48-bell-bottom-boogie.mp3"
+    },
+    {
+      "id": "30-black-cadillac",
+      "title": "Black Cadillac",
+      "artist": "Joyce Green",
+      "speed": "slow",
+      "tempo": 30,
+      "duration_ms": 95040,
+      "file": "songs/30-black-cadillac.mp3"
+    },
+    {
+      "id": "48-boogie-woogie-bugle-boy",
+      "title": "Boogie Woogie Bugle Boy",
+      "artist": "Bette Midler",
+      "speed": "fast",
+      "tempo": 48,
+      "duration_ms": 95060,
+      "file": "songs/48-boogie-woogie-bugle-boy.mp3"
+    },
+    {
+      "id": "30-built-for-comfort",
+      "title": "Built For Comfort",
+      "artist": "Robert Lucas",
+      "speed": "slow",
+      "tempo": 30,
+      "duration_ms": 95033,
+      "file": "songs/30-built-for-comfort.mp3"
+    },
+    {
+      "id": "48-chicken-shack-boogie-1",
+      "title": "Chicken Shack Boogie (1)",
+      "artist": "Amos Milburn",
+      "speed": "fast",
+      "tempo": 48,
+      "duration_ms": 95060,
+      "file": "songs/48-chicken-shack-boogie-1.mp3"
+    },
+    {
+      "id": "30-cow-cow-boogie",
+      "title": "Cow Cow Boogie",
+      "artist": "Ella Fitzgerald",
+      "speed": "slow",
+      "tempo": 30,
+      "duration_ms": 95033,
+      "file": "songs/30-cow-cow-boogie.mp3"
+    },
+    {
+      "id": "48-drum-boogie",
+      "title": "Drum Boogie",
+      "artist": "T. Zwingenberger & G. Krupa",
+      "speed": "fast",
+      "tempo": 48,
+      "duration_ms": 95033,
+      "file": "songs/48-drum-boogie.mp3"
+    }
+  ]
+}

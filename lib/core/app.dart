@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
       child: TranslationProvider(
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false,
-          theme: getAppThemeData(mode: ThemeMode.light, appColors: lightColors),
+          theme: getAppThemeData(mode: ThemeMode.dark, appColors: darkColors),
           routerConfig: router,
           builder: (_, child) =>
               PhoneFrame(child: AppStartupWidget(onLoaded: (_) => child!)),

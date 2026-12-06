@@ -6,5 +6,28 @@ common:
 startup:
   loadError: Échec du démarrage de l'application
 
+speed:
+  slow: Lent
+  fast: Rapide
+
 homeScreen:
-  tagline: Encore une merveilleuse app signée Pixelita
+  slowSongCount: $count morceaux lents
+  fastSongCount: $count morceaux rapides
+  search: Rechercher
+  noMatch: Aucun morceau ne correspond à « $query ».
+  loadError: Échec du chargement des morceaux
+  tempoTitle: Tempo · mesures par minute
+  customTempo: Libre
+
+player:
+  barsPerMinute: mesures / min
+  shuffle: Aléatoire
+  shuffleOn: Aléatoire activé
+  shuffleOff: Aléatoire désactivé
+  loadError: Ce morceau n'a pas pu être lu
+  play: Lecture
+  pause: Pause
+  next: Morceau suivant
+  previous: Morceau précédent
+  open: Ouvrir le lecteur
+  close: Fermer le lecteur

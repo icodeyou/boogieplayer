@@ -1,4 +1,5 @@
 import 'package:boogieplayer/core/theme/app_colors.dart';
+import 'package:boogieplayer/shared/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
 /// Builds the `MaterialApp` theme from the colors specific to the app.
@@ -148,6 +149,7 @@ ThemeData getAppThemeData({
       unselectedLabelColor: appColors.onBackground,
     ),
     textTheme: fallbackTheme.textTheme.apply(
+      fontFamily: AppConstants.fontFamily,
       bodyColor: appColors.onBackground,
       displayColor: appColors.onBackground,
     ),

@@ -6,5 +6,28 @@ common:
 startup:
   loadError: Failed to start the app
 
+speed:
+  slow: Slow
+  fast: Fast
+
 homeScreen:
-  tagline: Another wonderful app by Pixelita
+  slowSongCount: $count slow songs
+  fastSongCount: $count fast songs
+  search: Search
+  noMatch: No song matches “$query”.
+  loadError: Failed to load the songs
+  tempoTitle: Tempo · bars per minute
+  customTempo: Custom
+
+player:
+  barsPerMinute: bars / min
+  shuffle: Shuffle
+  shuffleOn: Shuffle on
+  shuffleOff: Shuffle off
+  loadError: This song could not be played
+  play: Play
+  pause: Pause
+  next: Next song
+  previous: Previous song
+  open: Open the player
+  close: Close the player

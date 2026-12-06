@@ -30,6 +30,9 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
+    this.letterSpacing,
+    this.height,
+    this.tabularFigures = false,
   }) : assert(
          !bold || fontWeight == null,
          'If bold is set to true, fontWeight must be null',
@@ -54,7 +57,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.xxs;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.xxs;
 
   const AppText.xs(
     this.text, {
@@ -71,7 +77,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.xs;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.xs;
 
   const AppText.s(
     this.text, {
@@ -88,7 +97,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.s;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.s;
 
   const AppText.m(
     this.text, {
@@ -105,7 +117,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.m;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.m;
 
   const AppText.l(
     this.text, {
@@ -122,7 +137,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.l;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.l;
 
   const AppText.xl(
     this.text, {
@@ -139,7 +157,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.xl;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.xl;
 
   const AppText.xxl(
     this.text, {
@@ -156,7 +177,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.xxl;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.xxl;
 
   const AppText.xxxl(
     this.text, {
@@ -173,7 +197,10 @@ class AppText extends StatelessWidget {
     this.fontWeight,
     this.fontStyle,
     this.textDecoration,
-  }) : fontSize = ThemeFontSizes.xxxl;
+  }) : letterSpacing = null,
+       height = null,
+       tabularFigures = false,
+       fontSize = ThemeFontSizes.xxxl;
 
   final String text;
   final double fontSize;
@@ -189,6 +216,11 @@ class AppText extends StatelessWidget {
   final FontStyle? fontStyle;
   final TextDecoration? textDecoration;
   final String? fontFamily;
+  final double? letterSpacing;
+  final double? height;
+
+  /// Gives every digit the same width, so a changing number does not jiggle.
+  final bool tabularFigures;
 
   @override
   Widget build(BuildContext context) {
@@ -213,6 +245,11 @@ class AppText extends StatelessWidget {
         fontWeight: bold ? FontWeight.bold : fontWeight,
         fontStyle: italic ? FontStyle.italic : fontStyle,
         decoration: textDecoration,
+        letterSpacing: letterSpacing,
+        height: height,
+        fontFeatures: tabularFigures
+            ? const [FontFeature.tabularFigures()]
+            : null,
       ),
     );
   }

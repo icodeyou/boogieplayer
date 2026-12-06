@@ -4,13 +4,15 @@
         {
             "name": "boogieplayer",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "toolArgs": ["--dart-define-from-file=api_keys.json"]
         },
         {
             "name": "boogieplayer (release mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "release"
+            "flutterMode": "release",
+            "toolArgs": ["--dart-define-from-file=api_keys.json"]
         }
     ]
 }
