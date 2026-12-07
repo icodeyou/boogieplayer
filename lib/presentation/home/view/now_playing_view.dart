@@ -2,6 +2,8 @@ import 'package:boogieplayer/core/i18n/translations.g.dart';
 import 'package:boogieplayer/core/theme/app_colors.dart';
 import 'package:boogieplayer/domain/entity/song.dart';
 import 'package:boogieplayer/presentation/home/controller/player_controller.dart';
+import 'package:boogieplayer/presentation/home/controller/player_state.dart';
+import 'package:boogieplayer/presentation/home/view/favorite_button.dart';
 import 'package:boogieplayer/presentation/home/view/mode_label.dart';
 import 'package:boogieplayer/presentation/home/view/player_button.dart';
 import 'package:boogieplayer/presentation/home/view/player_slider.dart';
@@ -62,14 +64,38 @@ class NowPlayingView extends ConsumerWidget {
                     ),
                   ),
                   Expanded(
-                    child: AppText(
-                      mode.label.toUpperCase(),
-                      fontSize: ThemeFontSizes.xs,
-                      bold: true,
-                      letterSpacing: 1.7,
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                      color: AppColors.muted,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppText(
+                          mode.label.toUpperCase(),
+                          fontSize: ThemeFontSizes.xs,
+                          bold: true,
+                          letterSpacing: 1.7,
+                          maxLines: 1,
+                          textAlign: TextAlign.center,
+                          color: AppColors.muted,
+                        ),
+                        if (state.queue == PlayQueue.favorites)
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: ThemeSizes.xxs,
+                            children: [
+                              Icon(
+                                Icons.favorite_rounded,
+                                size: ThemeSizes.s,
+                                color: primary,
+                              ),
+                              AppText(
+                                t.player.fromFavorites,
+                                fontSize: ThemeFontSizes.xs,
+                                fontWeight: FontWeight.w600,
+                                maxLines: 1,
+                                color: primary,
+                              ),
+                            ],
+                          ),
+                      ],
                     ),
                   ),
                   const Gap(36),
@@ -120,22 +146,35 @@ class NowPlayingView extends ConsumerWidget {
                 ),
               ),
               const Gap(ThemeSizes.xl),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText.l(song.title, bold: true, maxLines: 1),
-                    AppText(
-                      state.failed ? t.player.loadError : song.artist,
-                      fontSize: ThemeFontSizes.s,
-                      maxLines: 1,
-                      color: state.failed
-                          ? ThemeColors.statusError
-                          : AppColors.muted,
+              Row(
+                spacing: ThemeSizes.s,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText.l(song.title, bold: true, maxLines: 1),
+                        AppText(
+                          state.failed ? t.player.loadError : song.artist,
+                          fontSize: ThemeFontSizes.s,
+                          maxLines: 1,
+                          color: state.failed
+                              ? ThemeColors.statusError
+                              : AppColors.muted,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  Transform.translate(
+                    offset: const Offset(ThemeSizes.xs, 0),
+                    child: FavoriteButton(
+                      song: song,
+                      size: 48,
+                      iconSize: 28,
+                      offColor: ThemeColors.onBackground(context),
+                    ),
+                  ),
+                ],
               ),
               const Gap(ThemeSizes.s),
               _SeekBar(song: song, rate: state.rate),

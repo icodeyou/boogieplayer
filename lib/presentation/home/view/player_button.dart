@@ -48,7 +48,9 @@ class PlayerPlayButton extends StatelessWidget {
   /// Shows the pause icon when true, the play icon otherwise.
   final bool playing;
   final String label;
-  final VoidCallback onPressed;
+
+  /// Null greys the button out: there is nothing to play.
+  final VoidCallback? onPressed;
   final double size;
   final double iconSize;
 
@@ -56,19 +58,24 @@ class PlayerPlayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
+      enabled: onPressed != null,
       label: label,
-      child: Material(
-        color: ThemeColors.primary(context),
-        shape: const CircleBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPressed,
-          child: SizedBox.square(
-            dimension: size,
-            child: Icon(
-              playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-              size: iconSize,
-              color: ThemeColors.onPrimary(context),
+      child: AnimatedOpacity(
+        opacity: onPressed == null ? 0.35 : 1,
+        duration: ThemeDurations.xxs,
+        child: Material(
+          color: ThemeColors.primary(context),
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onPressed,
+            child: SizedBox.square(
+              dimension: size,
+              child: Icon(
+                playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                size: iconSize,
+                color: ThemeColors.onPrimary(context),
+              ),
             ),
           ),
         ),

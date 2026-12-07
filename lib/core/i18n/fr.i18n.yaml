@@ -15,6 +15,13 @@ homeScreen:
   fastSongCount: $count morceaux rapides
   search: Rechercher
   noMatch: Aucun morceau ne correspond à « $query ».
+  noFavoriteMatch: Aucun favori ne correspond à « $query ».
+  searchFavorites: Rechercher dans les favoris
+  all: Tous
+  favorites: Favoris
+  noFavoriteTitle: Pas encore de favori
+  noFavoriteMessage: Touchez le cœur à côté d'un morceau pour le retrouver ici, prêt à jouer.
+  browseAll: Voir tous les morceaux
   loadError: Échec du chargement des morceaux
   tempoTitle: Tempo · mesures par minute
   customTempo: Libre
@@ -31,3 +38,8 @@ player:
   previous: Morceau précédent
   open: Ouvrir le lecteur
   close: Fermer le lecteur
+  addFavorite: Ajouter $title aux favoris
+  removeFavorite: Retirer $title des favoris
+  addedToFavorites: Ajouté aux favoris
+  removedFromFavorites: Retiré des favoris
+  fromFavorites: Depuis vos favoris

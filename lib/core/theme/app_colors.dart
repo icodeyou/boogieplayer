@@ -34,6 +34,9 @@ class AppColors {
   /// Surfaces barely above the background: the search field.
   static const sunken = Color(0xFF1B1916);
 
+  /// Idle icons that must stay quiet in long lists: the hearts of the songs.
+  static const faint = Color(0xFF6B655B);
+
   /// Borders and empty slider tracks.
   static const outline = Color(0xFF3A352E);
 

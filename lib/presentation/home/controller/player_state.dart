@@ -1,6 +1,10 @@
 import 'package:boogieplayer/domain/entity/mode.dart';
 import 'package:boogieplayer/domain/entity/song.dart';
 
+/// Which songs next, previous and shuffle walk through: the whole repertoire
+/// of the category, or only its favorites.
+enum PlayQueue { all, favorites }
+
 class PlayerState {
   const PlayerState({
     this.tempos = const {},
@@ -9,6 +13,7 @@ class PlayerState {
     this.playing = false,
     this.shuffle = false,
     this.failed = false,
+    this.queue = PlayQueue.all,
   });
 
   /// The tempo selected in every mode that was changed from its default.
@@ -22,6 +27,8 @@ class PlayerState {
 
   /// Whether the current song could not be played.
   final bool failed;
+
+  final PlayQueue queue;
 
   int tempo(Mode mode) => tempos[mode] ?? mode.defaultTempo;
 
@@ -42,6 +49,7 @@ class PlayerState {
     bool? playing,
     bool? shuffle,
     bool? failed,
+    PlayQueue? queue,
   }) => PlayerState(
     tempos: tempos ?? this.tempos,
     mode: mode ?? this.mode,
@@ -49,5 +57,6 @@ class PlayerState {
     playing: playing ?? this.playing,
     shuffle: shuffle ?? this.shuffle,
     failed: failed ?? this.failed,
+    queue: queue ?? this.queue,
   );
 }

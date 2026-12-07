@@ -4,6 +4,7 @@ import 'package:boogieplayer/core/routing/router.dart';
 import 'package:boogieplayer/core/startup/app_startup_widget.dart';
 import 'package:boogieplayer/core/theme/app_colors.dart';
 import 'package:boogieplayer/shared/constants/app_constants.dart';
+import 'package:boogieplayer/shared/widgets/toast/toast_layer_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,8 +21,22 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: getAppThemeData(mode: ThemeMode.dark, appColors: darkColors),
           routerConfig: router,
-          builder: (_, child) =>
-              PhoneFrame(child: AppStartupWidget(onLoaded: (_) => child!)),
+          builder: (_, child) => PhoneFrame(
+            child: AppStartupWidget(
+              onLoaded: (_) => Stack(
+                fit: StackFit.expand,
+                children: [
+                  child!,
+                  // The toast lives above the Navigator, outside any Material:
+                  // give it one so text renders with the default style.
+                  const Material(
+                    type: MaterialType.transparency,
+                    child: ToastLayerView(),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

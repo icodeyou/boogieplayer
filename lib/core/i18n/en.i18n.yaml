@@ -15,6 +15,13 @@ homeScreen:
   fastSongCount: $count fast songs
   search: Search
   noMatch: No song matches “$query”.
+  noFavoriteMatch: No favorite matches “$query”.
+  searchFavorites: Search favorites
+  all: All
+  favorites: Favorites
+  noFavoriteTitle: No favorites yet
+  noFavoriteMessage: Tap the heart next to a song to keep it here, ready to play.
+  browseAll: Browse all songs
   loadError: Failed to load the songs
   tempoTitle: Tempo · bars per minute
   customTempo: Custom
@@ -31,3 +38,8 @@ player:
   previous: Previous song
   open: Open the player
   close: Close the player
+  addFavorite: Add $title to favorites
+  removeFavorite: Remove $title from favorites
+  addedToFavorites: Added to Favorites
+  removedFromFavorites: Removed from Favorites
+  fromFavorites: From your favorites

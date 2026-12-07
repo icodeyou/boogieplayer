@@ -5,6 +5,7 @@ import 'package:boogieplayer/core/audio/audio_providers.dart';
 import 'package:boogieplayer/core/log/log.dart';
 import 'package:boogieplayer/domain/entity/mode.dart';
 import 'package:boogieplayer/domain/entity/song.dart';
+import 'package:boogieplayer/presentation/home/controller/favorite_controller.dart';
 import 'package:boogieplayer/presentation/home/controller/home_controller.dart';
 import 'package:boogieplayer/presentation/home/controller/player_state.dart';
 import 'package:boogieplayer/shared/constants/app_constants.dart';
@@ -66,10 +67,23 @@ class PlayerController extends Notifier<PlayerState> {
     return audio;
   }
 
-  List<Song> _songs(Repertoire repertoire) => [
-    for (final song in ref.read(HomeController.provider).value ?? <Song>[])
-      if (song.repertoire == repertoire) song,
-  ];
+  /// The songs a queue walks through. A favorites queue left empty falls back
+  /// to the whole repertoire, so the music never dead-ends.
+  List<Song> _songs(Repertoire repertoire, PlayQueue queue) {
+    final all = [
+      for (final song in ref.read(HomeController.provider).value ?? <Song>[])
+        if (song.repertoire == repertoire) song,
+    ];
+    if (queue == PlayQueue.all) {
+      return all;
+    }
+    final favorites = ref.read(FavoriteController.provider);
+    final favoriteSongs = [
+      for (final song in all)
+        if (favorites.contains(song.id)) song,
+    ];
+    return favoriteSongs.isEmpty ? all : favoriteSongs;
+  }
 
   void setTempo(Mode mode, int value) {
     final tempo = value.clamp(mode.minTempo, mode.maxTempo);
@@ -82,7 +96,7 @@ class PlayerController extends Notifier<PlayerState> {
     }
   }
 
-  Future<void> play(Mode mode, Song song) {
+  Future<void> play(Mode mode, Song song, {PlayQueue queue = PlayQueue.all}) {
     final current = state.mode;
     final previous = state.song;
     if (current == null || current.repertoire != mode.repertoire) {
@@ -91,13 +105,17 @@ class PlayerController extends Notifier<PlayerState> {
     } else if (previous != null && previous != song) {
       _history.add(previous);
     }
+    if (queue != state.queue) {
+      _bag = [];
+      state = state.copyWith(queue: queue);
+    }
     return _load(mode, song);
   }
 
   /// Starts the mode without choosing a song: a random one when shuffling,
   /// else the first.
-  Future<void> playAny(Mode mode) async {
-    final songs = _songs(mode.repertoire);
+  Future<void> playAny(Mode mode, {PlayQueue queue = PlayQueue.all}) async {
+    final songs = _songs(mode.repertoire, queue);
     if (songs.isEmpty) {
       'No ${mode.repertoire.name} song to play in ${mode.name}'.logWarning();
       return;
@@ -105,7 +123,7 @@ class PlayerController extends Notifier<PlayerState> {
     final song = state.shuffle
         ? songs[_random.nextInt(songs.length)]
         : songs[0];
-    await play(mode, song);
+    await play(mode, song, queue: queue);
   }
 
   Future<void> toggle() async {
@@ -133,12 +151,14 @@ class PlayerController extends Notifier<PlayerState> {
     if (mode == null || song == null) {
       return;
     }
-    final songs = _songs(mode.repertoire);
+    final songs = _songs(mode.repertoire, state.queue);
     if (songs.isEmpty) {
       return;
     }
     final Song upcoming;
     if (state.shuffle) {
+      // A song un-hearted while shuffling favorites leaves the bag.
+      _bag.retainWhere(songs.contains);
       if (_bag.isEmpty) {
         _bag = songs.where((other) => other != song).toList();
       }
@@ -169,7 +189,7 @@ class PlayerController extends Notifier<PlayerState> {
       if (_history.isNotEmpty) {
         before = _history.removeLast();
       } else if (!state.shuffle) {
-        final songs = _songs(mode.repertoire);
+        final songs = _songs(mode.repertoire, state.queue);
         if (songs.isNotEmpty) {
           before =
               songs[(songs.indexOf(song) - 1 + songs.length) % songs.length];
@@ -232,7 +252,9 @@ class PlayerController extends Notifier<PlayerState> {
       }
       await audio.setSpeed(state.rate);
       unawaited(audio.play());
-      'Song ${song.id} started in ${mode.name} at ${state.tempo(mode)} bars/min'
+      final tempo = state.tempo(mode);
+      final queue = state.queue.name;
+      'Song ${song.id} started in ${mode.name} at $tempo bars/min from $queue'
           .logInfo;
     } catch (error, stackTrace) {
       if (state.song != song) {
