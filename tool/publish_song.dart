@@ -22,12 +22,24 @@ const _catalogPath = 'backend/catalog.json';
 /// Tempos below this one are slow songs, the others are fast ones.
 const _fastFromTempo = 40;
 
-/// Recordings sent at the same time: wrangler sends one in about a minute.
-const _parallelUpload = 12;
+/// Recordings sent at the same time. More of them only helps on a fast
+/// connection: on a slow one they share the bandwidth and time out.
+const _parallelUpload = 2;
+
+/// Holds `R2_PUBLIC_URL`, used to skip the recordings already in the bucket.
+const _apiKeysPath = 'api_keys.json';
 
 final _fileName = RegExp(r'^(\d+)\s+(.+)\.mp3$', caseSensitive: false);
 
 Future<void> main(List<String> arguments) async {
+  try {
+    await _publish(arguments);
+  } finally {
+    _http.close(force: true);
+  }
+}
+
+Future<void> _publish(List<String> arguments) async {
   final upload = !arguments.contains('--no-upload');
   final files = _collect(arguments.where((a) => !a.startsWith('--')));
   if (files.isEmpty) {
@@ -105,6 +117,11 @@ Future<void> main(List<String> arguments) async {
     while (pending.isNotEmpty) {
       final MapEntry(key: file, value: entry) = pending.removeLast();
       final key = entry['file']! as String;
+      if (await _isPublished(key, file)) {
+        sent++;
+        stdout.writeln('Already there $sent/${added.length}: $key');
+        continue;
+      }
       // One more try: a long run always meets a network hiccup.
       if (await _put(key, file.path, 'audio/mpeg') ||
           await _put(key, file.path, 'audio/mpeg')) {
@@ -199,7 +216,39 @@ Future<bool> _put(String key, String path, String contentType) async {
     '--remote',
   ]);
   if (result.exitCode != 0) {
-    stderr.writeln('wrangler failed on $key:\n${result.stdout}${result.stderr}');
+    stderr.writeln(
+      'wrangler failed on $key:\n${result.stdout}${result.stderr}',
+    );
   }
   return result.exitCode == 0;
+}
+
+final _http = HttpClient();
+
+final String? _publicUrl = () {
+  final file = File(_apiKeysPath);
+  if (!file.existsSync()) {
+    return null;
+  }
+  final keys = jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
+  return keys['R2_PUBLIC_URL'] as String?;
+}();
+
+/// Whether the bucket already serves this exact recording, so that a run
+/// which was stopped can be started again without sending everything twice.
+Future<bool> _isPublished(String key, File file) async {
+  final publicUrl = _publicUrl;
+  if (publicUrl == null || publicUrl.isEmpty) {
+    return false;
+  }
+  try {
+    final request = await _http.headUrl(Uri.parse('$publicUrl/$key'));
+    final response = await request.close();
+    await response.drain<void>();
+    return response.statusCode == HttpStatus.ok &&
+        response.contentLength == file.lengthSync();
+  } on Exception catch (error) {
+    stderr.writeln('Could not check $key, sending it: $error');
+    return false;
+  }
 }

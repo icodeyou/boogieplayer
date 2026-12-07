@@ -74,6 +74,10 @@ dart run tool/publish_song.dart {FILE_OR_FOLDER}...
 
 Add `--no-upload` to only update `backend/catalog.json`.
 
+A recording the bucket already serves is skipped, so a run that was stopped
+can be started again. The catalog is published last, and only when every
+recording went through.
+
 ### Deliveries
 
 #### Android
