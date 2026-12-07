@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
+  "installCommand": "git clone https://github.com/flutter/flutter.git -b stable --depth 1 flutter-sdk && flutter-sdk/bin/flutter --version && flutter-sdk/bin/flutter pub get",
+  "buildCommand": "bash tool/vercel_build.sh",
+  "outputDirectory": "build/web",
+  "framework": null,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

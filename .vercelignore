@@ -1,0 +1,23 @@
+# Local build output and caches. Vercel rebuilds everything from source.
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+.wrangler/
+
+# Not needed for a web build
+ios/
+android/
+test/
+backend/
+
+# Local-only caches and tooling
+.ai/
+.blueprint/
+.claude/
+.idea/
+.vscode/
+.git/
+
+# Secrets never leave the machine
+api_keys.json
+.env*
