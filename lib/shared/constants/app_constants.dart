@@ -1,10 +1,6 @@
 class AppConstants {
   // ---------------------------------------------------------------------------
   // Layout
-  /// Portrait aspect ratio (width / height), used to cap the app width in a
-  /// landscape web browser.
-  static const double portraitAspectRatio = 9 / 19.5;
-
   static const String fontFamily = 'Figtree';
   // ---------------------------------------------------------------------------
   // Network
