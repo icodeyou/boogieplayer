@@ -17,14 +17,14 @@ homeScreen:
   noMatch: Aucun morceau ne correspond à « $query ».
   noFavoriteMatch: Aucun favori ne correspond à « $query ».
   searchFavorites: Rechercher dans les favoris
-  all: Tous
+  all: Tout
   favorites: Favoris
   noFavoriteTitle: Pas encore de favori
   noFavoriteMessage: Touchez le cœur à côté d'un morceau pour le retrouver ici, prêt à jouer.
   browseAll: Voir tous les morceaux
   loadError: Échec du chargement des morceaux
-  tempoTitle: Tempo · mesures par minute
-  customTempo: Libre
+  tempoTitle: Tempo
+  customTempo: Autre
 
 player:
   barsPerMinute: mesures / min

@@ -23,7 +23,7 @@ homeScreen:
   noFavoriteMessage: Tap the heart next to a song to keep it here, ready to play.
   browseAll: Browse all songs
   loadError: Failed to load the songs
-  tempoTitle: Tempo · bars per minute
+  tempoTitle: Tempo
   customTempo: Custom
 
 player:
