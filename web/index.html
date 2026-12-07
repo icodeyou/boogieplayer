@@ -79,6 +79,25 @@
       document.body.style.background = "transparent";
     }
   </script>
+  <script id="install-prompt-script">
+    // The browser only opens its install dialog from a user gesture, so the
+    // deferred prompt is shown on the first tap that follows the event.
+    // Safari has no such event: on iOS installing stays a manual Share step.
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      const showInstallPrompt = async () => {
+        try {
+          await event.prompt();
+          const choice = await event.userChoice;
+          console.info(`Install prompt answered: ${choice.outcome}`);
+        } catch (error) {
+          console.warn("Install prompt failed", error);
+        }
+      };
+      window.addEventListener("pointerup", showInstallPrompt, { capture: true, once: true });
+    });
+    window.addEventListener("appinstalled", () => console.info("App installed"));
+  </script>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 </head>
 <body>
