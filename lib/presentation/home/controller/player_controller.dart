@@ -9,6 +9,7 @@ import 'package:boogieplayer/presentation/home/controller/favorite_controller.da
 import 'package:boogieplayer/presentation/home/controller/home_controller.dart';
 import 'package:boogieplayer/presentation/home/controller/player_state.dart';
 import 'package:boogieplayer/shared/constants/app_constants.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart' hide PlayerState;
 
@@ -246,6 +247,12 @@ class PlayerController extends Notifier<PlayerState> {
     );
     final audio = _audio;
     try {
+      if (kIsWeb) {
+        // just_audio_web caches sources by id, and just_audio wraps every URL
+        // in a playlist whose id never changes: without disposing the web
+        // player first, every song after the first replays the first one.
+        await audio.stop();
+      }
       await audio.setUrl(song.url);
       if (state.song != song) {
         return;
