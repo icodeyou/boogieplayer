@@ -46,7 +46,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       return;
     }
     setState(() {
-      if (next.speed != _mode.speed) {
+      if (next.repertoire != _mode.repertoire) {
         _searchController.clear();
         _query = '';
       }
@@ -91,7 +91,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final all = [
       for (final item in catalog)
-        if (item.speed == mode.speed) item,
+        if (item.repertoire == mode.repertoire) item,
     ];
     final wanted = _query.trim().toLowerCase();
     final songs = wanted.isEmpty

@@ -66,9 +66,9 @@ class PlayerController extends Notifier<PlayerState> {
     return audio;
   }
 
-  List<Song> _songs(Speed speed) => [
+  List<Song> _songs(Repertoire repertoire) => [
     for (final song in ref.read(HomeController.provider).value ?? <Song>[])
-      if (song.speed == speed) song,
+      if (song.repertoire == repertoire) song,
   ];
 
   void setTempo(Mode mode, int value) {
@@ -85,7 +85,7 @@ class PlayerController extends Notifier<PlayerState> {
   Future<void> play(Mode mode, Song song) {
     final current = state.mode;
     final previous = state.song;
-    if (current == null || current.speed != mode.speed) {
+    if (current == null || current.repertoire != mode.repertoire) {
       _bag = [];
       _history = [];
     } else if (previous != null && previous != song) {
@@ -97,9 +97,9 @@ class PlayerController extends Notifier<PlayerState> {
   /// Starts the mode without choosing a song: a random one when shuffling,
   /// else the first.
   Future<void> playAny(Mode mode) async {
-    final songs = _songs(mode.speed);
+    final songs = _songs(mode.repertoire);
     if (songs.isEmpty) {
-      'No ${mode.speed.name} song to play in ${mode.name}'.logWarning();
+      'No ${mode.repertoire.name} song to play in ${mode.name}'.logWarning();
       return;
     }
     final song = state.shuffle
@@ -133,7 +133,7 @@ class PlayerController extends Notifier<PlayerState> {
     if (mode == null || song == null) {
       return;
     }
-    final songs = _songs(mode.speed);
+    final songs = _songs(mode.repertoire);
     if (songs.isEmpty) {
       return;
     }
@@ -169,7 +169,7 @@ class PlayerController extends Notifier<PlayerState> {
       if (_history.isNotEmpty) {
         before = _history.removeLast();
       } else if (!state.shuffle) {
-        final songs = _songs(mode.speed);
+        final songs = _songs(mode.repertoire);
         if (songs.isNotEmpty) {
           before =
               songs[(songs.indexOf(song) - 1 + songs.length) % songs.length];

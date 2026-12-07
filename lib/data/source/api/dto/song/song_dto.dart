@@ -10,7 +10,7 @@ class SongDto with SongDtoMappable {
     required this.id,
     required this.title,
     required this.artist,
-    required this.speed,
+    required this.repertoire,
     required this.tempo,
     required this.durationMs,
     required this.file,
@@ -19,7 +19,7 @@ class SongDto with SongDtoMappable {
   final String id;
   final String title;
   final String artist;
-  final String speed;
+  final String repertoire;
   final int tempo;
   final int durationMs;
 

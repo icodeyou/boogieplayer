@@ -1,26 +1,42 @@
 import 'package:boogieplayer/domain/entity/song.dart';
 
-/// A competition category at a given speed. It only decides which tempos are
-/// offered: any fast song can be played in any fast mode, same for slow.
+/// A competition category at a given speed. It decides which tempos are
+/// offered and which songs can be played: those of its repertoire.
 enum Mode {
-  mainSlow(category: 'Main Class', speed: Speed.slow, presets: [28, 29, 30]),
+  mainSlow(
+    category: 'Main Class',
+    repertoire: Repertoire.slow,
+    presets: [28, 29, 30],
+  ),
   mainFast(
     category: 'Main Class',
-    speed: Speed.fast,
+    repertoire: Repertoire.fast,
     presets: [48, 49, 50, 51, 52],
   ),
-  risingFast(category: 'Rising Star', speed: Speed.fast, presets: [44, 45, 46]),
-  seniorSlow(category: 'Senior', speed: Speed.slow, presets: [28, 29, 30]),
-  seniorFast(category: 'Senior', speed: Speed.fast, presets: [46, 47, 48]),
+  risingFast(
+    category: 'Rising Star',
+    repertoire: Repertoire.rising,
+    presets: [44, 45, 46],
+  ),
+  seniorSlow(
+    category: 'Senior',
+    repertoire: Repertoire.slow,
+    presets: [28, 29, 30],
+  ),
+  seniorFast(
+    category: 'Senior',
+    repertoire: Repertoire.fast,
+    presets: [46, 47, 48],
+  ),
   juniorFast(
     category: 'Junior',
-    speed: Speed.fast,
+    repertoire: Repertoire.fast,
     presets: [48, 49, 50, 51, 52],
   );
 
   const Mode({
     required this.category,
-    required this.speed,
+    required this.repertoire,
     required this.presets,
   });
 
@@ -29,11 +45,12 @@ enum Mode {
 
   /// Official name of the category, never translated.
   final String category;
-  final Speed speed;
+  final Repertoire repertoire;
 
   /// The official tempos of this category, in bars per minute.
   final List<int> presets;
 
+  Speed get speed => repertoire.speed;
   int get minTempo => speed.minTempo;
   int get maxTempo => speed.maxTempo;
   int get defaultTempo => presets[presets.length ~/ 2];

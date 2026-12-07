@@ -12,12 +12,18 @@ import 'dart:io';
 /// added to `backend/catalog.json`, then the recordings and the catalog are
 /// uploaded with wrangler (`npx wrangler login` once beforehand).
 ///
+/// A recording whose path holds "Rising" goes to the Rising Star repertoire.
+/// Any other one is a slow song below 40 bars per minute, else a fast one.
+///
 /// `--no-upload` only updates `backend/catalog.json`.
 const _bucket = 'boogieplayer';
 const _catalogPath = 'backend/catalog.json';
 
 /// Tempos below this one are slow songs, the others are fast ones.
 const _fastFromTempo = 40;
+
+/// Recordings sent at the same time: wrangler sends one in about a minute.
+const _parallelUpload = 12;
 
 final _fileName = RegExp(r'^(\d+)\s+(.+)\.mp3$', caseSensitive: false);
 
@@ -43,28 +49,38 @@ Future<void> main(List<String> arguments) async {
 
   final added = <File, Map<String, Object?>>{};
   for (final file in files) {
-    final name = file.uri.pathSegments.last;
-    final match = _fileName.firstMatch(Uri.decodeComponent(name));
+    final name = file.path.split(Platform.pathSeparator).last;
+    final match = _fileName.firstMatch(name);
     if (match == null) {
       stderr.writeln('Skipped "$name": not named "<tempo> <title>.mp3".');
       continue;
     }
     final tempo = int.parse(match.group(1)!);
     final title = match.group(2)!.trim();
-    final id = _slug('$tempo $title');
+    // Two recordings can differ only by punctuation ("Roll' Em Pete" and
+    // "Roll Em Pete"), which the slug drops.
+    final slug = _slug('$tempo $title');
+    var id = slug;
+    for (var copy = 2; added.values.any((other) => other['id'] == id); copy++) {
+      id = '$slug-$copy';
+    }
     final probe = await _probe(file);
     final entry = <String, Object?>{
       'id': id,
       'title': title,
       'artist': probe.artist,
-      'speed': tempo < _fastFromTempo ? 'slow' : 'fast',
+      'repertoire': file.path.toLowerCase().contains('rising')
+          ? 'rising'
+          : tempo < _fastFromTempo
+          ? 'slow'
+          : 'fast',
       'tempo': tempo,
       'duration_ms': probe.durationMs,
       'file': 'songs/$id.mp3',
     };
     songs[id] = entry;
     added[file] = entry;
-    stdout.writeln('Catalogued $id (${entry['speed']}, $tempo bars/min).');
+    stdout.writeln('Catalogued $id (${entry['repertoire']}, $tempo bars/min).');
   }
 
   final sorted = songs.values.toList()
@@ -82,11 +98,40 @@ Future<void> main(List<String> arguments) async {
   if (!upload) {
     return;
   }
-  for (final MapEntry(key: file, value: entry) in added.entries) {
-    await _put(entry['file']! as String, file.path, 'audio/mpeg');
+  final pending = added.entries.toList();
+  final failed = <String>[];
+  var sent = 0;
+  Future<void> worker() async {
+    while (pending.isNotEmpty) {
+      final MapEntry(key: file, value: entry) = pending.removeLast();
+      final key = entry['file']! as String;
+      // One more try: a long run always meets a network hiccup.
+      if (await _put(key, file.path, 'audio/mpeg') ||
+          await _put(key, file.path, 'audio/mpeg')) {
+        sent++;
+        stdout.writeln('Sent $sent/${added.length}: $key');
+      } else {
+        failed.add(file.path);
+        stderr.writeln('Failed to send "${file.path}".');
+      }
+    }
+  }
+
+  await Future.wait([for (var i = 0; i < _parallelUpload; i++) worker()]);
+  if (failed.isNotEmpty) {
+    stderr.writeln(
+      '${failed.length} recordings were not sent, so the catalog was not '
+      'published. Run again with these files:\n${failed.join('\n')}',
+    );
+    exitCode = 1;
+    return;
   }
   // The catalog goes last, so it never lists a recording that is not there.
-  await _put('catalog.json', _catalogPath, 'application/json');
+  if (!await _put('catalog.json', _catalogPath, 'application/json')) {
+    stderr.writeln('The recordings were sent, but not the catalog.');
+    exitCode = 1;
+    return;
+  }
   stdout.writeln('Published ${added.length} recordings to "$_bucket".');
 }
 
@@ -139,8 +184,8 @@ Future<({String artist, int durationMs})> _probe(File file) async {
   );
 }
 
-Future<void> _put(String key, String path, String contentType) async {
-  final process = await Process.start('npx', [
+Future<bool> _put(String key, String path, String contentType) async {
+  final result = await Process.run('npx', [
     '--yes',
     'wrangler',
     'r2',
@@ -152,9 +197,9 @@ Future<void> _put(String key, String path, String contentType) async {
     '--content-type',
     contentType,
     '--remote',
-  ], mode: ProcessStartMode.inheritStdio);
-  final code = await process.exitCode;
-  if (code != 0) {
-    throw ProcessException('npx', ['wrangler', 'r2', 'object', 'put', key]);
+  ]);
+  if (result.exitCode != 0) {
+    stderr.writeln('wrangler failed on $key:\n${result.stdout}${result.stderr}');
   }
+  return result.exitCode == 0;
 }

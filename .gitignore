@@ -10,6 +10,9 @@
 # Dart Mappable
 *.mapper.dart
 
+# Wrangler
+.wrangler/
+
 #Firebase
 firepit-log.txt
 /ios/Runner/GoogleService-Info.plist

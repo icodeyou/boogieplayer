@@ -9,7 +9,7 @@ class SongEntityConverter {
     id: dto.id,
     title: dto.title,
     artist: dto.artist,
-    speed: Speed.values.byName(dto.speed),
+    repertoire: Repertoire.values.byName(dto.repertoire),
     tempo: dto.tempo,
     durationMs: dto.durationMs,
     url: '$baseUrl/${dto.file}',

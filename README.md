@@ -51,7 +51,8 @@ The songs live in a public Cloudflare R2 bucket named `boogieplayer` :
 
 A recording is named `<tempo> <title>.mp3`, the tempo being the one it was
 recorded at, in bars per minute. Below 40 it is a slow song, otherwise a fast
-one. The app plays it at the tempo chosen in a category by changing its speed
+one. A recording whose path holds "Rising" belongs to the Rising Star
+repertoire, which only that category plays. The app plays it at the tempo chosen in a category by changing its speed
 by `chosen tempo / recorded tempo`.
 
 ### One-time setup

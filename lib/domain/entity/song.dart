@@ -15,6 +15,21 @@ enum Speed {
   final int maxTempo;
 }
 
+/// The lists of songs. A song belongs to exactly one, and a category plays
+/// only the songs of its own.
+@MappableEnum()
+enum Repertoire {
+  slow(Speed.slow),
+  fast(Speed.fast),
+
+  /// Rising Star dances on fast songs of its own.
+  rising(Speed.fast);
+
+  const Repertoire(this.speed);
+
+  final Speed speed;
+}
+
 /// Domain entity for a recording. Pure of any wire format.
 @MappableClass()
 class Song with SongMappable {
@@ -22,7 +37,7 @@ class Song with SongMappable {
     required this.id,
     required this.title,
     required this.artist,
-    required this.speed,
+    required this.repertoire,
     required this.tempo,
     required this.durationMs,
     required this.url,
@@ -31,7 +46,7 @@ class Song with SongMappable {
   final String id;
   final String title;
   final String artist;
-  final Speed speed;
+  final Repertoire repertoire;
 
   /// Tempo of the recording as it was made, in bars per minute. Playing it at
   /// another tempo means playing it `chosen / tempo` times faster.
