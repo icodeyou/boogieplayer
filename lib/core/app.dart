@@ -25,15 +25,7 @@ class MyApp extends StatelessWidget {
             child: AppStartupWidget(
               onLoaded: (_) => Stack(
                 fit: StackFit.expand,
-                children: [
-                  child!,
-                  // The toast lives above the Navigator, outside any Material:
-                  // give it one so text renders with the default style.
-                  const Material(
-                    type: MaterialType.transparency,
-                    child: ToastLayerView(),
-                  ),
-                ],
+                children: [child!, const ToastLayerView()],
               ),
             ),
           ),

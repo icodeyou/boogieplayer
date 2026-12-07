@@ -19,20 +19,29 @@ class ToastLayerView extends ConsumerWidget {
       left: 0,
       right: 0,
       bottom: _bottom + MediaQuery.paddingOf(context).bottom,
+      // Positioned must stay the direct child of the app's Stack. The toast
+      // lives above the Navigator, outside any Material: give it one here so
+      // text renders with the default style.
       child: IgnorePointer(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: ThemeSizes.xl),
-            child: AnimatedSwitcher(
-              duration: ThemeDurations.xxs,
-              switchInCurve: Curves.easeOutBack,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: ScaleTransition(scale: animation, child: child),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: ThemeSizes.xl),
+              child: AnimatedSwitcher(
+                duration: ThemeDurations.xxs,
+                switchInCurve: Curves.easeOutBack,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(scale: animation, child: child),
+                ),
+                child: toast == null
+                    ? const SizedBox.shrink()
+                    : _ToastPill(
+                        key: ValueKey(toast.id),
+                        message: toast.message,
+                      ),
               ),
-              child: toast == null
-                  ? const SizedBox.shrink()
-                  : _ToastPill(key: ValueKey(toast.id), message: toast.message),
             ),
           ),
         ),
