@@ -4,6 +4,7 @@ import 'package:boogieplayer/core/routing/router.dart';
 import 'package:boogieplayer/core/startup/app_startup_widget.dart';
 import 'package:boogieplayer/core/theme/app_colors.dart';
 import 'package:boogieplayer/shared/constants/app_constants.dart';
+import 'package:boogieplayer/shared/widgets/install_banner/install_banner_view.dart';
 import 'package:boogieplayer/shared/widgets/toast/toast_layer_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +24,11 @@ class MyApp extends StatelessWidget {
           routerConfig: router,
           builder: (_, child) => SquareColumn(
             child: AppStartupWidget(
-              onLoaded: (_) => Stack(
-                fit: StackFit.expand,
-                children: [child!, const ToastLayerView()],
+              onLoaded: (_) => InstallBannerView(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [child!, const ToastLayerView()],
+                ),
               ),
             ),
           ),

@@ -10,6 +10,14 @@ speed:
   slow: Slow
   fast: Fast
 
+installBanner:
+  title: Install Boogie Player
+  message: Add it to your home screen for quick access.
+  install: Install
+  browserMenuMessage: Open your browser menu, then tap “Add to Home screen”.
+  shareMessage: Tap Share, then “Add to Home Screen”.
+  close: Close
+
 homeScreen:
   slowSongCount: $count slow songs
   fastSongCount: $count fast songs

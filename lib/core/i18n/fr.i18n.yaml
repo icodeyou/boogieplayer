@@ -10,6 +10,14 @@ speed:
   slow: Lent
   fast: Rapide
 
+installBanner:
+  title: Installer Boogie Player
+  message: Ajoutez-le à votre écran d'accueil pour y accéder plus vite.
+  install: Installer
+  browserMenuMessage: Ouvrez le menu du navigateur, puis touchez « Ajouter à l'écran d'accueil ».
+  shareMessage: Touchez Partager, puis « Sur l'écran d'accueil ».
+  close: Fermer
+
 homeScreen:
   slowSongCount: $count morceaux lents
   fastSongCount: $count morceaux rapides

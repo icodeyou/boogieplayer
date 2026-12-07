@@ -80,23 +80,70 @@
     }
   </script>
   <script id="install-prompt-script">
+    // The browser side of installing the app, read by the Flutter install
+    // banner through `window.installPrompt`.
     // The browser only opens its install dialog from a user gesture, so the
-    // deferred prompt is shown on the first tap that follows the event.
+    // deferred prompt is shown on the first tap that follows the event. Only
+    // once per page load: the browser fires the event again after an answer,
+    // and a dismissed dialog must not come back on every tap. From then on
+    // the dialog opens from the banner's Install button.
     // Safari has no such event: on iOS installing stays a manual Share step.
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      const showInstallPrompt = async () => {
-        try {
-          await event.prompt();
-          const choice = await event.userChoice;
-          console.info(`Install prompt answered: ${choice.outcome}`);
-        } catch (error) {
-          console.warn("Install prompt failed", error);
-        }
+    window.installPrompt = (() => {
+      let deferredEvent = null;
+      let pendingAnswer = null;
+      let armedFirstTap = false;
+
+      const installPrompt = {
+        standalone:
+          window.matchMedia("(display-mode: standalone)").matches ||
+          navigator.standalone === true,
+        installed: false,
+        onInstalled: null,
+        // Resolves to "accepted", "dismissed", or "unavailable" when the
+        // browser has no dialog to open. Calls made while the dialog is open
+        // share its answer: the first tap may land on the Install button.
+        show() {
+          if (pendingAnswer) {
+            return pendingAnswer;
+          }
+          if (!deferredEvent) {
+            return Promise.resolve("unavailable");
+          }
+          const event = deferredEvent;
+          deferredEvent = null;
+          pendingAnswer = (async () => {
+            try {
+              await event.prompt();
+              const choice = await event.userChoice;
+              console.info(`Install prompt answered: ${choice.outcome}`);
+              return choice.outcome;
+            } finally {
+              pendingAnswer = null;
+            }
+          })();
+          return pendingAnswer;
+        },
       };
-      window.addEventListener("pointerup", showInstallPrompt, { capture: true, once: true });
-    });
-    window.addEventListener("appinstalled", () => console.info("App installed"));
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredEvent = event;
+        if (armedFirstTap) {
+          return;
+        }
+        armedFirstTap = true;
+        const showOnFirstTap = () =>
+          installPrompt.show().catch((error) => console.warn("Install prompt failed", error));
+        window.addEventListener("pointerup", showOnFirstTap, { capture: true, once: true });
+      });
+      window.addEventListener("appinstalled", () => {
+        console.info("App installed");
+        installPrompt.installed = true;
+        installPrompt.onInstalled?.();
+      });
+
+      return installPrompt;
+    })();
   </script>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 </head>
