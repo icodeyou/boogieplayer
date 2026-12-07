@@ -343,13 +343,15 @@ class _SearchField extends StatelessWidget {
               textInputAction: TextInputAction.search,
               cursorColor: ThemeColors.primary(context),
               style: TextStyle(fontSize: ThemeFontSizes.s, color: onBackground),
+              // `collapsed` only clears `border`: without this, the theme's
+              // `enabledBorder` outline is still drawn around the field.
               decoration: InputDecoration.collapsed(
                 hintText: t.homeScreen.search,
                 hintStyle: const TextStyle(
                   fontSize: ThemeFontSizes.s,
                   color: AppColors.muted,
                 ),
-              ),
+              ).copyWith(enabledBorder: InputBorder.none),
             ),
           ),
         ],
